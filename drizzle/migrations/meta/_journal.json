@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793276204515,
+      "tag": "0000_meridex_core_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793276278767,
+      "tag": "0001_meridex_seed_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793276325951,
+      "tag": "0002_media_storage_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793501420273,
+      "tag": "0003_harden_function_privileges",
+      "breakpoints": true
+    }
+  ]
+}
