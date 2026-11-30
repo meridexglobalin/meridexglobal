@@ -211,10 +211,8 @@ export function ExploreSection({
 
 export function AboutSection({
   section,
-  directors,
 }: {
   section?: HomeSection | undefined;
-  directors: Director[];
 }) {
   const aboutImg = useImageStatus(section?.image_url || "/images/landscape.webp");
   return (
@@ -249,18 +247,6 @@ export function AboutSection({
               {section?.description}
             </p>
           </Reveal>
-          {directors.length > 0 && (
-            <Reveal delay={0.2}>
-              <p className="mt-10 text-xs font-bold uppercase tracking-[0.22em] text-forest-soft">
-                Leadership
-              </p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {directors.map((d) => (
-                  <DirectorChip key={d.id} director={d} />
-                ))}
-              </div>
-            </Reveal>
-          )}
           {section?.primary_label && (
             <Reveal delay={0.3}>
               <SmartLink
@@ -278,6 +264,94 @@ export function AboutSection({
   );
 }
 
+
+/**
+ * Large editorial leadership portraits for the homepage.
+ * Uses the existing directors records and uploaded photo URLs.
+ */
+export function LeadershipSection({ directors }: { directors: Director[] }) {
+  const visibleDirectors = directors.filter((director) => director.is_visible);
+  if (!visibleDirectors.length) return null;
+
+  return (
+    <section className="bg-ivory py-24 md:py-32" aria-label="Leadership team">
+      <div className="container-x">
+        <div className="grid gap-8 md:grid-cols-2 md:items-end">
+          <Reveal>
+            <p className="eyebrow eyebrow-forest">The Team</p>
+            <h2 className="mt-5 max-w-xl font-display text-4xl font-semibold leading-tight text-forest md:text-5xl">
+              Meet the people behind Meridexglobal
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
+              Get to know the leadership guiding our business and its approach to international trade.
+            </p>
+          </Reveal>
+        </div>
+
+        <Stagger
+          className={`mt-14 grid items-start gap-x-10 gap-y-14 ${visibleDirectors.length === 1
+              ? "mx-auto max-w-xl grid-cols-1"
+              : "grid-cols-1 sm:grid-cols-2"
+            }`}
+        >
+          {visibleDirectors.map((director) => (
+            <StaggerItem key={director.id} className="min-w-0">
+              <article className="group">
+                <div className="w-full max-w-[380px] bg-transparent">
+                  {director.photo_url ? (
+                    <img
+                      src={director.photo_url}
+                      alt={`Portrait of ${director.name}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-auto w-full object-contain object-center"
+                    />
+                  ) : (
+                    <div className="flex min-h-[350px] items-center justify-center bg-gradient-forest">
+                      <span className="font-display text-8xl text-gold-gradient">
+                        {initials(director.name)}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-start justify-between gap-4 pt-6">
+                  <div>
+                    <h3 className="font-display text-2xl font-semibold text-forest md:text-3xl">
+                      {director.name}
+                    </h3>
+                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-forest-soft md:text-sm">
+                      {director.designation}
+                    </p>
+                    {director.bio && (
+                      <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                        {director.bio}
+                      </p>
+                    )}
+                  </div>
+                  {director.linkedin_url && (
+                    <a
+                      href={director.linkedin_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${director.name} on LinkedIn`}
+                      className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-forest/20 text-forest transition-colors hover:border-forest hover:bg-forest hover:text-cream"
+                    >
+                      <Linkedin className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
 export function initials(name: string) {
   return name
     .split(/\s+/)
@@ -286,45 +360,6 @@ export function initials(name: string) {
     .join("")
     .slice(0, 3)
     .toUpperCase();
-}
-
-function DirectorChip({ director }: { director: Director }) {
-  return (
-    <div className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all duration-500 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-soft">
-      {director.photo_url ? (
-        <img
-          src={director.photo_url}
-          alt={director.name}
-          loading="lazy"
-          className="h-14 w-14 rounded-full bg-image-surface object-cover"
-        />
-      ) : (
-        <span
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-forest font-display text-lg font-semibold text-gold"
-          aria-hidden
-        >
-          {initials(director.name)}
-        </span>
-      )}
-      <div className="min-w-0">
-        <p className="font-display text-xl font-semibold text-forest">{director.name}</p>
-        <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
-          {director.designation}
-        </p>
-      </div>
-      {director.linkedin_url && (
-        <a
-          href={director.linkedin_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${director.name} on LinkedIn`}
-          className="ml-auto text-muted-foreground hover:text-forest"
-        >
-          <Linkedin className="h-4 w-4" />
-        </a>
-      )}
-    </div>
-  );
 }
 
 export function FeaturesSection({

@@ -104,18 +104,21 @@ function AboutPage() {
               {directors.map((dir) => (
                 <StaggerItem key={dir.id}>
                   <article className="group h-full overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
+
                     <div
-                      className={`relative aspect-[4/3] overflow-hidden ${dir.photo_url ? "bg-image-surface" : "bg-gradient-forest"}`}
+                      className={`relative w-full overflow-hidden ${dir.photo_url ? "bg-white" : "bg-gradient-forest"
+                        }`}
                     >
                       {dir.photo_url ? (
                         <img
                           src={dir.photo_url}
-                          alt={dir.name}
+                          alt={`Portrait of ${dir.name}`}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                          decoding="async"
+                          className="block h-auto max-h-[560px] w-full object-contain object-top"
                         />
                       ) : (
-                        <div className="pattern-meridian flex h-full items-center justify-center">
+                        <div className="flex min-h-[350px] items-center justify-center">
                           <span
                             className="font-display text-7xl font-semibold text-gold-gradient"
                             aria-hidden
@@ -125,6 +128,7 @@ function AboutPage() {
                         </div>
                       )}
                     </div>
+
                     <div className="p-7">
                       <h3 className="font-display text-3xl font-semibold text-forest">
                         {dir.name}

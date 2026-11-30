@@ -7,6 +7,7 @@ import {
   CtaBanner,
   ExploreSection,
   FeaturesSection,
+  LeadershipSection,
   ProductsSection,
 } from "@/components/site/HomeSections";
 import { ProcessTimeline } from "@/components/site/ProcessTimeline";
@@ -107,7 +108,12 @@ function HomePage() {
           </section>
         );
       case "about":
-        return <AboutSection key={s.id} section={s} directors={home.directors} />;
+        return (
+          <>
+            <AboutSection key={s.id} section={s} />
+            <LeadershipSection directors={home.directors} />
+          </>
+        );
       case "features":
         return <FeaturesSection key={s.id} section={s} features={home.features} />;
       case "cta":
