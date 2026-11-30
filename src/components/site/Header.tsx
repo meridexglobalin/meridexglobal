@@ -103,11 +103,10 @@ export function Header({ settings, nav }: { settings: SiteSettings; nav: NavItem
       </div>
 
       <header
-        className={`sticky top-0 z-50 transition-all duration-500 ease-premium ${
-          light
+        className={`sticky top-0 z-50 transition-all duration-500 ease-premium ${light
             ? "border-b border-border bg-ivory/95 shadow-soft backdrop-blur-md"
             : "bg-transparent"
-        } ${isHome ? "-mb-[120px] md:-mb-[136px] lg:-mb-24" : ""}`}
+          } ${isHome ? "-mb-[120px] md:-mb-[136px] lg:-mb-24" : ""}`}
       >
         <div className="container-x flex h-20 items-center justify-between md:h-24 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-8">
           <Logo src={settings.brand.logo_url} tone={light ? "dark" : "light"} />
@@ -146,7 +145,7 @@ export function Header({ settings, nav }: { settings: SiteSettings; nav: NavItem
         </div>
 
         {/* Smaller screens: keep every page link visible in a scrollable strip */}
-        <nav aria-label="Main menu" className="lg:hidden">
+        <nav aria-label="Main menu" className="hidden">
           <div className="container-x flex h-10 items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="mx-auto flex w-max items-center gap-5">
               {links.map((l) => (
